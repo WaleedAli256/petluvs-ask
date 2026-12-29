@@ -33,3 +33,25 @@ body {
 a {
   color: inherit;
 }
+
+.petluvs-openrouter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.petluvs-openrouter:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

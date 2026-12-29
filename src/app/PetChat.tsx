@@ -5,7 +5,7 @@
 
 import { useState } from 'react';
 import { AiConnect } from '@tensorpass/aiconnect';
-import { AiChatPanel, AiConnectProvider } from '@tensorpass/aiconnect-react';
+import { AiChatPanel, AiConnectProvider, useAiConnect } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
 import { chatPolicy } from '@/lib/chatPolicy';
 
@@ -22,6 +22,25 @@ function createClient() {
   });
 }
 
+// Free answers hide the SDK connect list, including Continue with OpenRouter.
+// Keep that sign-in visible in the panel while free answers are the ones answering.
+function OpenRouterFooter() {
+  const { client, state } = useAiConnect();
+  if (state.status === 'connected' || state.status === 'signingIn') {
+    return null;
+  }
+
+  return (
+    <button
+      type="button"
+      className="petluvs-openrouter"
+      onClick={() => void client.signIn('openrouter')}
+    >
+      Continue with OpenRouter
+    </button>
+  );
+}
+
 export function PetChat() {
   const [client] = useState(createClient);
 
@@ -36,6 +55,7 @@ export function PetChat() {
         guards={chatPolicy}
         suggestions={chatPolicy.sampleQuestions}
         launcherLabel="Ask PetLuvs"
+        footer={<OpenRouterFooter />}
         toolLabels={{
           list_categories: 'Checking service types',
           search_services: 'Searching services',
