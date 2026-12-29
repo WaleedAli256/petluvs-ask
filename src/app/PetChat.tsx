@@ -9,9 +9,15 @@ import { AiChatPanel, AiConnectProvider } from '@tensorpass/aiconnect-react';
 import '@tensorpass/aiconnect-react/styles.css';
 import { chatPolicy } from '@/lib/chatPolicy';
 
+// TensorPass site keys are public, like a publishable key. Prefer a real tpk_ value from
+// the environment, and fall back to the live workers.dev key so Cloudflare builds still
+// ship Sign in with TensorPass when the dashboard only has a runtime variable.
+const PUBLIC_SITE_KEY = 'tpk_gLptGqZ_fSdt5KIgY3NHXNmx';
+
 function createClient() {
+  const envKey = process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY;
   return new AiConnect({
-    siteKey: process.env.NEXT_PUBLIC_TENSORPASS_SITE_KEY,
+    siteKey: envKey?.startsWith('tpk_') ? envKey : PUBLIC_SITE_KEY,
     signInCallback: '/aiconnect/callback',
   });
 }
